@@ -10,6 +10,7 @@ import com.google.android.material.textfield.TextInputEditText
 class MainActivity : AppCompatActivity() {
     companion object {
         private const val COLOR_KEY = "COLOR_KEY"
+        private const val REQUEST_CODE_COLOR = 1
     }
 
     private val submitButton: Button
@@ -33,7 +34,7 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     val resultIntent = Intent(this, Result::class.java)
                     resultIntent.putExtra(COLOR_KEY, colorCode)
-                    startActivity(resultIntent)
+                    startActivityForResult(resultIntent, REQUEST_CODE_COLOR) // ✅ ubah ke startActivityForResult
                 }
             } else {
                 Toast.makeText(
@@ -42,6 +43,12 @@ class MainActivity : AppCompatActivity() {
                     Toast.LENGTH_LONG
                 ).show()
             }
+        }
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_CODE_COLOR && resultCode == RESULT_CANCELED) {
+            Toast.makeText(this, "Invalid color code!", Toast.LENGTH_LONG).show()
         }
     }
 }
